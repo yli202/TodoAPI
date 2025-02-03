@@ -22,6 +22,7 @@ namespace TodoAPI.Controllers
             {
                 _context.TodoItems.Add(new TodoItem { Name="Lab1", IsComplete=true});
                 _context.TodoItems.Add(new TodoItem { Name="Lab2",IsComplete=false});
+                Console.WriteLine("this is the part of quiz2 completed by Dev patel");
             }
 
             _context.SaveChanges();
