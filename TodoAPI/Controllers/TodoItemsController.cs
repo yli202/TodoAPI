@@ -18,10 +18,27 @@ namespace TodoAPI.Controllers
         public TodoItemsController(TodoContext context)
         {
             _context = context;
+
+            // Seed data – updated TodoItems (Quiz #2)
             if (_context.TodoItems.Count() == 0)
             {
-                _context.TodoItems.Add(new TodoItem { Name="Lab1", IsComplete=true});
-                _context.TodoItems.Add(new TodoItem { Name="Lab2",IsComplete=false});
+                _context.TodoItems.Add(new TodoItem
+                {
+                    Name = "Quiz#2 - Update TodoItems seed data",
+                    IsComplete = false
+                });
+
+                _context.TodoItems.Add(new TodoItem
+                {
+                    Name = "Implement branch protection and PR review",
+                    IsComplete = false
+                });
+
+                _context.TodoItems.Add(new TodoItem
+                {
+                    Name = "Close issue #1 after merge",
+                    IsComplete = false
+                });
             }
 
             _context.SaveChanges();
@@ -49,7 +66,6 @@ namespace TodoAPI.Controllers
         }
 
         // PUT: api/TodoItems/5
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPut("{id}")]
         public async Task<IActionResult> PutTodoItem(long id, TodoItem todoItem)
         {
@@ -80,7 +96,6 @@ namespace TodoAPI.Controllers
         }
 
         // POST: api/TodoItems
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPost]
         public async Task<ActionResult<TodoItem>> PostTodoItem(TodoItem todoItem)
         {
